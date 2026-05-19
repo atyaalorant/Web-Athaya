@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Diri - Interaktif & Modern</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Variables untuk Dark & Light Mode */
+        :root {
+            --primary-color: #ff3b3b; /* Merah Modern lebih cerah */
+            --bg-color: #ffffff;
+            --text-dark: #121212;
+            --text-light: #666666;
+            --bg-light: #f9f9f9;
+            --border-color: #eeeeee;
+            --card-overlay: rgba(18, 12, 12, 0.85);
+            --shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0b0b0b;
+            --text-dark: #f5f5f5;
+            --text-light: #b0b0b0;
+            --bg-light: #161616;
+            --border-color: #222222;
+            --card-overlay: rgba(11, 11, 11, 0.9);
+            --shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            transition: background-color 0.4s ease, color 0.4s ease;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            background-color: var(--bg-color);
+            backdrop-filter: blur(10px);
+            opacity: 0.98;
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: color 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::after, nav ul li a.active::after {
+            width: 100%;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--primary-color);
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text-dark);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.2) rotate(15deg);
+            color: var(--primary-color);
+        }
+
+        /* Main Content Wrapper */
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Sections General */
+        section {
+            padding: 100px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            color: var(--text-dark);
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 50px;
+            height: 4px;
+            background-color: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        /* Home Section */
+        #home {
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        #home h1 {
+            font-size: 4rem;
+            color: var(--text-dark);
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        #home h1 span {
+            color: var(--primary-color);
+        }
+
+        #home p {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            max-width: 650px;
+            margin-bottom: 40px;
+        }
+
+        /* Button Modern */
+        .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            background-color: var(--primary-color);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            border: 2px solid var(--primary-color);
+            width: fit-content;
+            box-shadow: 0 4px 15px rgba(255, 59, 59, 0.3);
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 59, 59, 0.1);
+        }
+
+        /* Profile Section */
+        .profile-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        @media (min-width: 768px) {
+            .profile-container {
+                grid-template-columns: 1fr 1.5fr;
+            }
+        }
+
+        .profile-image-box {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .profile-image-box:hover {
+            transform: scale(1.02);
+        }
+
+        .profile-image-box img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        .bio-text p {
+            margin-bottom: 20px;
+            color: var(--text-light);
+            font-size: 1.05rem;
+        }
+
+        .skills {
+            margin-top: 35px;
+        }
+
+        .skills h3 {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            color: var(--text-dark);
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            list-style: none;
+        }
+
+        .skills-list li {
+            padding: 8px 18px;
+            background-color: var(--bg-light);
+            border: 1px solid var(--border-color);
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            font-weight: 500;
+            border-left: 4px solid var(--primary-color);
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .skills-list li:hover {
+            transform: translateY(-2px);
+            background-color: var(--border-color);
+        }
+
+        /* Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery-item {
+            position: relative;
+            aspect-ratio: 4/3;
+            background-color: var(--bg-light);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--card-overlay);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .gallery-item:hover .gallery-item-overlay {
+            opacity: 1;
+        }
+
+        .gallery-item-overlay h4 {
+            color: #ffffff;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            transform: translateY(15px);
+            transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .gallery-item-overlay p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            transform: translateY(15px);
+            transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1) 0.05s;
+        }
+
+        .gallery-item:hover .gallery-item-overlay h4,
+        .gallery-item:hover .gallery-item-overlay p {
+            transform: translateY(0);
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 50px;
+        }
+
+        @media (min-width: 768px) {
+            .contact-container {
+                grid-template-columns: 1fr 1.2fr;
+            }
+        }
+
+        .contact-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .contact-info p {
+            color: var(--text-light);
+            margin-bottom: 35px;
+        }
+
+        .contact-details {
+            list-style: none;
+        }
+
+        .contact-details li {
+            margin-bottom: 25px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .contact-icon {
+            width: 45px;
+            height: 45px;
+            background-color: var(--bg-light);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+
+        .contact-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-details span.label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--text-light);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .contact-details span.value {
+            font-size: 1rem;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        /* Form Styling Modern */
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            background-color: var(--bg-light);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 0.8rem;
+            color: var(--text-dark);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group textarea {
+            padding: 12px 16px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-color);
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            border-radius: 6px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(255, 59, 59, 0.1);
+        }
+
+        .contact-form button {
+            align-self: flex-start;
+            padding: 14px 35px;
+            background-color: var(--primary-color);
+            color: #ffffff;
+            border: 2px solid var(--primary-color);
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 59, 59, 0.2);
+        }
+
+        .contact-form button:hover {
+            background-color: transparent;
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            border-top: 1px solid var(--border-color);
+            max-width: 1000px;
+            margin: 0 auto;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#home" class="logo">Me.</a>
+            <div class="nav-right">
+                <nav>
+                    <ul>
+                        <li><a href="#home" class="nav-link active">Home</a></li>
+                        <li><a href="#profil" class="nav-link">Profil</a></li>
+                        <li><a href="#galeri" class="nav-link">Galeri</a></li>
+                        <li><a href="#kontak" class="nav-link">Kontak</a></li>
+                    </ul>
+                </nav>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle Theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        
+        <section id="home">
+            <div data-aos="fade-up" data-aos-duration="1000">
+                <h1>Halo, Saya<br><span>Athaya Ghazala Nadhif</span></h1>
+                <p>Seorang <span id="typed" style="color: var(--primary-color); font-weight: 600;"></span> yang berfokus pada kesederhanaan, fungsionalitas, dan estetika modern yang bersih.</p>
+                <a href="#profil" class="btn">Kenali Saya <i class="fas fa-arrow-right" style="margin-left: 8px; font-size: 0.8rem;"></i></a>
+            </div>
+        </section>
+
+        <section id="profil">
+            <h2>Profil</h2>
+            <div class="profile-container">
+                <div class="profile-image-box" data-aos="fade-right" data-aos-duration="1000">
+                    <img src="ini foto athaya.jpeg" alt="Athaya Ghazala">
+                </div>
+                <div class="bio-text" data-aos="fade-left" data-aos-duration="1000">
+                    <p>Saya adalah seorang Craftman profesional yang bergerak di berbagai bidang terkait Kreativitas. Memiliki ketertarikan mendalam dalam menciptakan karya yang minimalis namun memiliki dampak yang kuat.</p>
+                    <p>Dengan pengalaman lebih dari beberapa tahun di industri ini, saya percaya bahwa detail kecil adalah apa yang membuat sebuah karya menjadi luar biasa. Fleksibilitas, kedisiplinan, dan rasa ingin tahu yang tinggi adalah pondasi utama dalam setiap proyek yang saya kerjakan.</p>
+                    
+                    <div class="skills">
+                        <h3>Keahlian Utama</h3>
+                        <ul class="skills-list">
+                            <li><i class="fas fa-palette" style="margin-right: 5px;"></i> Graphic Design</li>
+                            <li><i class="fas fa-hammer" style="margin-right: 5px;"></i> Crafting</li>
+                            <li><i class="fas fa-pen-nib" style="margin-right: 5px;"></i> Content Creating</li>
+                            <li><i class="fas fa-camera" style="margin-right: 5px;"></i> Photography</li>
+                            <li><i class="fas fa-video" style="margin-right: 5px;"></i> Videography</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="galeri">
+            <h2>Galeri</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="athaya formal.jpeg" alt="formal">
+                    <div class="gallery-item-overlay">
+                        <h4>Athaya Formal</h4>
+                        <p>Foto</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="athaya kecil.jpeg" alt="kecil">
+                    <div class="gallery-item-overlay">
+                        <h4>Athaya Kecil</h4>
+                        <p>Foto</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="athaya tidur.jpeg" alt="selfie">
+                    <div class="gallery-item-overlay">
+                        <h4>Athaya selfie</h4>
+                        <p>Foto</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="400">
+                    <img src="athaya tiktok.jpeg" alt="redbull">
+                    <div class="gallery-item-overlay">
+                        <h4>Athaya Redbull</h4>
+                        <p>Foto</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="kontak">
+            <h2>Kontak</h2>
+            <div class="contact-container">
+                <div class="contact-info" data-aos="fade-right">
+                    <h3>Mari Bekerjasama</h3>
+                    <p>Hubungi saya untuk kolaborasi proyek, peluang kerja, atau sekadar menyapa dan berdiskusi ide baru.</p>
+                    <ul class="contact-details">
+                        <li>
+                            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                            <div class="contact-text">
+                                <span class="label">Email</span>
+                                <span class="value">athayaghazalaoneone@gmail.com</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+                            <div class="contact-text">
+                                <span class="label">Telepon / WA</span>
+                                <span class="value">+62 812 3456 7890</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div class="contact-text">
+                                <span class="label">Lokasi</span>
+                                <span class="value">Jakarta, Indonesia</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div data-aos="fade-left">
+                    <form class="contact-form" action="#" method="POST" onsubmit="event.preventDefault(); alert('Pesan Anda berhasil terkirim (simulasi).');">
+                        <div class="form-group">
+                            <label for="name">Nama</label>
+                            <input type="text" id="name" required autocomplete="off">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" required autocomplete="off">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Pesan</label>
+                            <textarea id="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit">Kirim Pesan</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Athaya Ghazala Nadhif. Hak Cipta Dilindungi.</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+
+    <script>
+        // Inisialisasi Animasi AOS
+        AOS.init({
+            once: true // Animasi hanya berjalan sekali saat di-scroll pertama kali
+        });
+
+        // Efek Mengetik Otomatis (Typed.js)
+        var typed = new Typed('#typed', {
+            strings: ['Craftman', 'Graphic Designer', 'Content Creator', 'Photographer'],
+            typeSpeed: 60,
+            backSpeed: 40,
+            loop: true
+        });
+
+        // Deteksi Aktif Menu Saat Scroll
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= (sectionTop - 250)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Fitur Dark Mode Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const toggleIcon = themeToggle.querySelector('i');
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            if (currentTheme === 'dark') {
+                document.documentElement.removeAttribute('data-theme');
+                toggleIcon.className = 'fas fa-moon';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                toggleIcon.className = 'fas fa-sun';
+            }
+        });
+    </script>
+</body>
+</html>
